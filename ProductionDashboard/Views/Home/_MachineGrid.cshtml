@@ -1,0 +1,60 @@
+﻿<!-- DRB 1 + DRB 2 -->
+<div class="container">
+    <div class="glass">
+        <h2 class="section-title">DRB 1 - MHE FACTORY</h2>
+        <div class="machine-grid" id="mheGrid"></div>
+    </div>
+
+    <div class="glass">
+        <h2 class="section-title">DRB 2 - CTL FACTORY</h2>
+        <div class="machine-grid" id="ctlGrid"></div>
+    </div>
+</div>
+
+<script>
+    // Sinh MHE & CTL (giữ nguyên)
+    function generateMHE() {
+      const grid = document.getElementById('mheGrid');
+      for (let i = 1; i <= 46; i++) {
+        const status = (i % 5 === 0) ? "STOP" : "START";
+        const card = document.createElement('div');
+        card.className = 'machine-card';
+        card.innerHTML = `
+          <div class="machine-name">MHE#${i}01</div>
+          <button class="machine-btn ${status === 'START' ? 'btn-start' : 'btn-stop'}" onclick="toggleStatus(this)">${status}</button>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function generateCTL() {
+      const grid = document.getElementById('ctlGrid');
+      for (let i = 1; i <= 46; i++) {
+        const status = (i % 4 === 0) ? "STOP" : "START";
+        const card = document.createElement('div');
+        card.className = 'machine-card';
+        card.innerHTML = `
+          <div class="machine-name">CTL#${String(i).padStart(2, '0')}</div>
+          <button class="machine-btn ${status === 'START' ? 'btn-start' : 'btn-stop'}" onclick="toggleStatus(this)">${status}</button>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    function toggleStatus(btn) {
+      if (btn.classList.contains('btn-start')) {
+        btn.classList.remove('btn-start');
+        btn.classList.add('btn-stop');
+        btn.textContent = 'STOP';
+      } else {
+        btn.classList.remove('btn-stop');
+        btn.classList.add('btn-start');
+        btn.textContent = 'START';
+      }
+    }
+
+    window.onload = function() {
+      generateMHE();
+      generateCTL();
+    };
+</script>

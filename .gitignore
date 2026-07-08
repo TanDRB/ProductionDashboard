@@ -1,0 +1,17 @@
+# .NET & Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.usersecrets
+appsettings.Development.json
+
+# Visual Studio Cache
+.vs/
+
+# Logs
+*.log
+
+# Secret files
+secrets.json
+*.pfx

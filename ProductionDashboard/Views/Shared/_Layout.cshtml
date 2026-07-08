@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProductionDashboard</title>
+
+    <link rel="stylesheet" href="@Url.Content("~/css/tailwind-output.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/fontawesome/css/all.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/header.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/MachineGrid.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/MheMainPress.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProductionDashboard.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-layout">
+        @await Html.PartialAsync("_Header")
+
+        <!-- Phần Dashboard chính (Machine Grid + Press) -->
+        <div class="dashboard-content">
+            @await Html.PartialAsync("_MachineGrid")
+            @await Html.PartialAsync("_MheMainPress")
+        </div>
+
+        <div class="app-shell">
+            <div id="mainContent" class="app-main">
+                <div class="app-content custom-scroll">
+                    <main role="main" class="app-render" id="renderBodyContent">
+                        @RenderBody()
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- ECharts và Dashboard Scripts -->
+    <script src="~/lib/echart/echarts.min.js"></script>
+    <script src="~/js/MheMainPress.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
